@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hey, Someone Special... | I'm Really Sorry</title>
+
+  <!-- Google Fonts: Handwritten, Serif, and Modern Sans-Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+<link rel="stylesheet" href="./index.css">
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Fixed Glassmorphic Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="nav-brand">
+      <span class="nav-brand-dot"></span>
+      For You
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" class="active">Letter</a></li>
+      <li><a href="#message">My Words</a></li>
+      <li><a href="#memories">Memories</a></li>
+      <li><a href="#know">Promises</a></li>
+      <li><a href="#bloom">Bloom</a></li>
+      <li><a href="#final">Final Note</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#hero">Letter</a>
+    <a href="#message">My Words</a>
+    <a href="#memories">Memories</a>
+    <a href="#know">Promises</a>
+    <a href="#bloom">Bloom</a>
+    <a href="#final">Final Note</a>
+  </nav>
+
+  <!-- Floating Audio Toggle & Back to Top -->
+  <div class="floating-controls">
+    <button class="float-btn" id="musicToggle" aria-label="Toggle background music" title="Play / Mute Ambient Music">
+      <!-- Muted Icon (default) -->
+      <svg id="iconMuted" viewBox="0 0 24 24">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <!-- Playing Icon -->
+      <svg id="iconPlaying" viewBox="0 0 24 24" style="display:none;">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+    <button class="float-btn back-to-top" id="backToTop" aria-label="Back to top" title="Back to Top">
+      <svg viewBox="0 0 24 24">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       SECTION 1 & 2: LANDING PAGE & 3D ENVELOPE OPENING
+       ====================================================================== -->
+  <section id="hero">
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="section-inner">
+      <p class="hero-eyebrow">Hey, Someone Special...</p>
+      <h1 class="hero-title">Can we talk for a minute?</h1>
+      <p class="hero-subtitle">I made something special for you.</p>
+
+      <div class="envelope-stage">
+        <div
+          class="envelope-wrapper"
+          id="envelope"
+          role="button"
+          tabindex="0"
+          aria-label="Click to open or close the letter envelope"
+        >
+        
+          <div class="envelope-shadow"></div>
+          
+          <div class="envelope-back"></div>
+
+          <!-- Unfolding Letter -->
+          <div class="letter-card" id="letterCard">
+            <h2 class="letter-heading">I'm Really Sorry ❤️</h2>
+            <p class="letter-body">
+              I know words can't undo everything, so I took the time to make this for you.
+              Whenever you're ready, scroll through or click below.
+            </p>
+            <a href="#message" class="btn-primary letter-cta" id="continueBtn">
+              Continue
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="envelope-front"></div>
+          <div class="envelope-trim"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal"><span>♥</span></div>
+        </div>
+
+        <p class="envelope-hint" id="envelopeHint">
+          Tap the envelope to open it
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 3: A PERSONAL MESSAGE
+       ====================================================================== -->
+  <section id="message">
+    <div class="section-inner">
+      <span class="eyebrow reveal">From the heart</span>
+      <h2 class="section-heading reveal">There Are Some Things I Want To Say...</h2>
+      <p class="section-subtitle reveal">
+        I've been thinking a lot about what happened, and I didn't want to rush past it without being completely honest.
+      </p>
+
+      <div class="story-grid">
+        <article class="story-card reveal" style="transition-delay: 0.05s;">
+          <span class="story-num">01</span>
+          <h3>I know I made a mistake.</h3>
+          <p>
+            I'm not here to make excuses or shift the blame. I see where I went wrong, and I own it completely.
+          </p>
+        </article>
+
+        <article class="story-card reveal" style="transition-delay: 0.18s;">
+          <span class="story-num">02</span>
+          <h3>I never wanted to hurt you.</h3>
+          <p>
+            Knowing that my actions or words caused you pain genuinely weighs on my heart. You mean far too much to me for that.
+          </p>
+        </article>
+
+        <article class="story-card reveal" style="transition-delay: 0.3s;">
+          <span class="story-num">03</span>
+          <h3>Sometimes I don't express myself properly.</h3>
+          <p>
+            I get caught up in the moment and fail to say what I truly feel. You deserve clarity, patience, and gentle honesty from me.
+          </p>
+        </article>
+
+        <article class="story-card reveal" style="transition-delay: 0.42s;">
+          <span class="story-num">04</span>
+          <h3>I genuinely want to make things right.</h3>
+          <p>
+            Take all the time you need. Whenever you're ready, I'm here to listen and work toward something better together.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 4: MEMORIES GALLERY SLIDER
+       ====================================================================== -->
+  <section id="memories">
+    <div class="section-inner">
+      <span class="eyebrow reveal">Little Things, Beautiful Memories</span>
+      <h2 class="section-heading reveal"> Every Memory Has a Special Place.</h2>
+      <p class="section-subtitle reveal">
+        Some moments may pass, but the memories we create
+  always stay close to our hearts. Here are a few
+  moments I never want to forget. ❤️</p>
+
+      <div class="slider-shell reveal">
+        <div class="slider-viewport" id="sliderViewport">
+          <div class="slider-track" id="sliderTrack">
+            <!-- Slide 1 -->
+            <div class="memory-slide">
+              <div class="memory-photo art-1">
+    <img src="img/WhatsApp Image 2026-12-29 at 6.30.09 PM.jpeg" alt="First Laugh Together">
+
+    <div class="memory-photo-overlay"></div>
+
+    <svg viewBox="0 0 24 24">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+
+    
+</div>
+              <h3 class="memory-caption">First Laugh Together</h3>
+              <p class="memory-note">The kind of moment that instantly brightened the day.</p>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="memory-slide">
+              <div class="memory-photo art-2">
+
+    <img src="img/WhatsApp Image 2026-12-29 at 6.28.35 PM.jpeg" alt="Beautiful Memory">
+
+    <div class="memory-photo-overlay"></div>
+
+    <svg viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+</div>
+              <h3 class="memory-caption">That Quiet Evening</h3>
+              <p class="memory-note">When time slowed down and everything felt peaceful.</p>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="memory-slide">
+              <div class="memory-photo art-3">
+
+    <img src="img/WhatsApp Image 2026-12-29 at 6.30.05 PM.jpeg" alt="Special Memory">
+
+    <div class="memory-photo-overlay"></div>
+
+    <svg viewBox="0 0 24 24">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+    </svg>
+
+    
+
+</div>
+              <h3 class="memory-caption">A Little Adventure</h3>
+              <p class="memory-note">Small memories that turned into my favorites.</p>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="memory-slide">
+              <div class="memory-photo art-4">
+
+    <img src="img/WhatsApp Image 2026-12-29 at 6.59.41 PM.jpeg" alt="Beautiful Sunshine Memory">
+
+    <div class="memory-photo-overlay"></div>
+
+    <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+    </svg>
+
+    
+
+</div>
+              <h3 class="memory-caption">Golden Hour</h3>
+              <p class="memory-note">Warm light, gentle conversations, and a smile I'll always remember.</p>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="memory-slide">
+              <div class="memory-photo art-5">
+
+    <img src="img/WhatsApp Image 2026-12-29 at 7.02.07 PM.jpeg" alt="Special Beautiful Memory">
+
+    <div class="memory-photo-overlay"></div>
+
+    <svg viewBox="0 0 24 24">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+    </svg>
+</div>
+              <h3 class="memory-caption">Always My Favorite</h3>
+              <p class="memory-note">Thank you for every memory you've shared with me.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-arrow" id="prevSlide" aria-label="Previous memory">←</button>
+          <div class="slider-dots" id="sliderDots" aria-label="Slide indicators"></div>
+          <button class="slider-arrow" id="nextSlide" aria-label="Next memory">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 5: THINGS I WANT YOU TO KNOW (Flip Cards)
+       ====================================================================== -->
+  <section id="know">
+    <div class="section-inner">
+      <span class="eyebrow reveal">Tap each card</span>
+      <h2 class="section-heading reveal">Things I Want You To Know</h2>
+      <p class="section-subtitle reveal">
+        Click or tap any card below to flip it and read what's truly on my mind.
+      </p>
+
+      <div class="flip-grid">
+        <!-- Card 1 -->
+        <div class="flip-card reveal" style="transition-delay: 0.05s;" role="button" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-icon">💗</div>
+              <h3>I'm Sorry</h3>
+              <span class="flip-tap">Tap to reveal</span>
+            </div>
+            <div class="flip-face flip-back">
+              <h4>I'm Sorry</h4>
+              <p>
+                A genuine apology, with no excuses attached. I'm truly sorry for letting you down and for the hurt I caused.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flip-card reveal" style="transition-delay: 0.15s;" role="button" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-icon">🌸</div>
+              <h3>I Understand</h3>
+              <span class="flip-tap">Tap to reveal</span>
+            </div>
+            <div class="flip-face flip-back">
+              <h4>I Understand</h4>
+              <p>
+                Your feelings are completely valid. I understand how my actions affected you, and I never want to brush them aside.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flip-card reveal" style="transition-delay: 0.25s;" role="button" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-icon">✨</div>
+              <h3>I'll Learn</h3>
+              <span class="flip-tap">Tap to reveal</span>
+            </div>
+            <div class="flip-face flip-back">
+              <h4>I'll Learn</h4>
+              <p>
+                I'm taking full responsibility and committing to communicate better, listen more deeply, and show up differently.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flip-card reveal" style="transition-delay: 0.35s;" role="button" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-icon">🤍</div>
+              <h3>I Care</h3>
+              <span class="flip-tap">Tap to reveal</span>
+            </div>
+            <div class="flip-face flip-back">
+              <h4>I Care</h4>
+              <p>
+                I deeply appreciate who you are — your kindness, your presence, and the light you bring into the lives around you.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 6: SPECIAL INTERACTIVE EXPERIENCE (Blooming Flower)
+       ====================================================================== -->
+  <section id="bloom">
+    <div class="section-inner">
+      <span class="eyebrow reveal">A quiet moment</span>
+      <h2 class="section-heading reveal">Watch Something Gentle Grow</h2>
+      <p class="section-subtitle reveal">
+        Each tap lets a new layer open, just like trust and understanding take time.
+      </p>
+
+      <div class="bloom-stage reveal">
+        <div
+          class="flower-wrap"
+          id="flower"
+          role="button"
+          tabindex="0"
+          aria-label="Tap the flower to let it bloom"
+        >
+          <div class="flower-glow"></div>
+          <!-- Outer Petals -->
+          <div class="petal p1"></div>
+          <div class="petal p2"></div>
+          <div class="petal p3"></div>
+          <div class="petal p4"></div>
+          <div class="petal p5"></div>
+          <div class="petal p6"></div>
+          <!-- Inner Petals -->
+          <div class="petal inner p7"></div>
+          <div class="petal inner p8"></div>
+          <!-- Golden Rose-Gold Center -->
+          <div class="flower-core"></div>
+        </div>
+
+        <p class="bloom-prompt" id="bloomPrompt">Tap the flower to let it bloom (0 / 3)</p>
+
+        <p class="bloom-reveal-msg" id="bloomMsg">
+          “You deserve kindness, honesty and respect.”
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 7: FINAL MESSAGE
+       ====================================================================== -->
+  <section id="final">
+    <div class="section-inner">
+      <div class="final-card reveal">
+        <div class="beating-heart" aria-hidden="true">❤️</div>
+        <span class="eyebrow">Before you go</span>
+        <h2 class="section-heading">One Last Thing...</h2>
+        <p class="final-text">
+          “I cannot change the past, but I can take responsibility for my mistakes. I'm truly sorry. I hope we can have an honest conversation whenever you're ready.”
+        </p>
+
+        <div class="final-actions">
+          <button class="btn-primary" id="readAgainBtn">
+            Read Again
+          </button>
+          <button class="btn-secondary" id="backToStartBtn">
+            Back to Start
+          </button>
+        </div>
+
+        <p class="footer-note">
+          No pressure to reply right away. Your peace and feelings come first.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+   <!-- <..............footer..................> -->
+    <footer class="pink-footer">
+    <div class="footer-content">
+        <h2>For You 💗</h2>
+        <p>Every little moment deserves a little love.</p>
+
+        <div class="footer-hearts">
+            ♡ ♥ ♡ ♥ ♡
+        </div>
+
+        <p class="copyright">
+            © 2026 | Sonu
+        </p>
+    </div>
+</footer>
+
+  <script src="./index.js"></script>
+</body>
+</html>
